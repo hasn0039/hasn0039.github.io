@@ -100,6 +100,24 @@ img { display: block; max-width: 100%; }
   font-weight: 400;
   text-shadow: 0 2px 20px rgba(0,0,0,0.3);
   letter-spacing: 0.02em;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.hero-names .script-name:first-child {
+  animation: nameFromTop 7s cubic-bezier(0.25, 0.1, 0.25, 1) 0.25s forwards; 
+}
+.hero-names .script-name:last-child {
+  animation: nameFromBottom 3.4s cubic-bezier(0.25, 0.1, 0.25, 1) 0.35s forwards;
+}
+@keyframes nameFromTop {
+  0% { opacity: 0; transform: translateY(-220px) scale(0.96); }
+  30% { opacity: 1; transform: translateY(5px) scale(1.005); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes nameFromBottom {
+  0% { opacity: 0; transform: translateY(220px) scale(0.96); }
+  30% { opacity: 1; transform: translateY(-5px) scale(1.005); }
+  100% { opacity: 1; transform: translateY(0.5rem) scale(1); }
 }
 .hero-amp {
   font-family: 'Great Vibes', cursive;
