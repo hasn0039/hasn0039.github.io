@@ -130,7 +130,14 @@ img { display: block; max-width: 100%; }
 .hero-names .script-name:last-child { transform: translateY(0.5rem); }
 /* Arabic: Great Vibes has no Arabic glyphs — use an elegant, legible Arabic font.
    The "&" keeps Great Vibes (Latin) so it stays a pretty cursive ampersand. */
-body.rtl .script-name { font-family: 'Amiri', serif; }
+body.rtl .script-name {
+  font-family: 'Scheherazade New', serif;
+  /* Scheherazade New står lavere og tættere end en latinsk skriveskrift —
+     lidt mindre grad og luft over linjen holder navnene i balance */
+  font-size: clamp(3rem, 8.5vw, 6rem);
+  line-height: 1.5;
+}
+body.rtl .hero-names { gap: 0; }
 body.rtl .hero-names .script-name:last-child { transform: translateY(0); }
 .hero-sub {
   font-family: 'Cinzel', serif;
@@ -218,6 +225,9 @@ body.rtl .hero-names .script-name:last-child { transform: translateY(0); }
   line-height: 1.85;
   color: var(--text);
   font-style: italic;
+  /* Oversættelserne bærer linjeskift som \n — pre-line lader dem stå,
+     men tillader stadig almindelig ombrydning på smalle skærme */
+  white-space: pre-line;
 }
 
 /* ══ RSVP ══════════════════════════════════════ */
@@ -313,50 +323,107 @@ body.rtl .hero-names .script-name:last-child { transform: translateY(0); }
   mix-blend-mode: multiply;
 }
 
-/* ══ INFO SECTION (PROGRAM + RECEPTION) ════════ */
+/* ══ ORDER OF EVENTS (TIMELINE) ════════════════ */
 .info-section {
   background: var(--sand-pale);
-  padding: 5rem 2rem;
+  padding: 5rem 2rem 5.5rem;
 }
-.info-grid {
+.prog-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.6rem, 5vw, 2.6rem);
+  letter-spacing: 0.22em;
+  font-weight: 400;
+  line-height: 1.35;
+  text-transform: uppercase;
+  color: var(--dark);
+  text-align: center;
+  /* Spatieringen lægger luft efter sidste bogstav — træk den fra igen,
+     så overskriften står optisk centreret */
+  margin-inline-end: -0.22em;
+}
+.timeline {
+  position: relative;
   max-width: 900px;
-  margin: 0 auto;
+  margin: 4rem auto 0;
+}
+/* Den lodrette midterlinje */
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--sand);
+  transform: translateX(-50%);
+}
+.tl-item {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 4rem;
+  /* Mellemrummet som den vandrette streg lever i */
+  column-gap: 5rem;
+  align-items: center;
 }
-.info-heading {
-  font-family: 'Cinzel', serif;
-  font-size: 1.3rem;
-  letter-spacing: 0.15em;
-  font-weight: 400;
-  color: var(--dark);
-  margin-bottom: 2rem;
-  text-transform: uppercase;
+.tl-item + .tl-item { margin-top: 2.6rem; }
+/* Den korte vandrette streg fra midten ud til ikonet.
+   Logiske egenskaber, så tidslinjen spejles korrekt på arabisk. */
+.tl-item::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 2.5rem;
+  height: 1px;
+  background: var(--sand);
+}
+.tl-item.left::after  { inset-inline-end: 50%; }
+.tl-item.right::after { inset-inline-start: 50%; }
+
+.tl-side {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+}
+.tl-item.left  .tl-side { grid-column: 1; justify-content: flex-end; }
+.tl-item.right .tl-side { grid-column: 2; justify-content: flex-start; }
+.tl-item.left  .tl-text { text-align: end; }
+.tl-item.right .tl-text { text-align: start; }
+
+.tl-icon {
+  flex-shrink: 0;
+  display: block;
+  width: 62px;
+}
+.tl-icon svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: none;
+  stroke: var(--dark);
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-/* Program list */
-.program-list { display: flex; flex-direction: column; gap: 0; }
-.program-item {
-  display: flex;
-  gap: 1.5rem;
-  padding: 0.85rem 0;
-  border-bottom: 1px solid rgba(100,85,65,0.2);
-  align-items: baseline;
-}
+.tl-text { display: flex; flex-direction: column; gap: 0.3rem; }
 .prog-time {
   font-family: 'Cinzel', serif;
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
-  color: var(--text-light);
-  min-width: 46px;
-  flex-shrink: 0;
+  font-size: 0.9rem;
+  letter-spacing: 0.14em;
+  color: var(--dark);
 }
 .prog-desc {
-  font-size: 0.95rem;
+  font-family: 'Cinzel', serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.16em;
+  line-height: 1.7;
+  text-transform: uppercase;
   color: var(--text);
-  font-style: italic;
+  /* Lange punkter må gerne brydes, men ikke løbe ind i midterlinjen */
+  max-width: 15em;
 }
+.tl-item.left  .tl-text { align-items: flex-end; }
+.tl-item.right .tl-text { align-items: flex-start; }
 
 /* Reception blocks */
 .reception-block { margin-bottom: 1.8rem; }
@@ -422,6 +489,9 @@ body.rtl .hero-names .script-name:last-child { transform: translateY(0); }
   line-height: 2;
   font-style: italic;
   margin-bottom: 1.5rem;
+  /* setLang() sætter textContent og sletter dermed <br/>-tags — adressens
+     linjeskift kommer fra \n i oversættelsen, som pre-line bevarer */
+  white-space: pre-line;
 }
 .map-link {
   font-family: 'Cinzel', serif;
@@ -482,12 +552,13 @@ body.rtl .hero-names .script-name:last-child { transform: translateY(0); }
 
 /* ══ RTL ════════════════════════════════════════ */
 body.rtl { direction: rtl; }
-body.rtl .info-grid { direction: rtl; }
 
 /* ══ Arabic typography ═════════════════════════ */
-/* Cormorant/Cinzel have no Arabic glyphs — use elegant Arabic typefaces. */
-html[lang="ar"] body { font-family: 'Amiri', serif; }
-html[lang="ar"] .info-heading,
+/* Cormorant/Cinzel have no Arabic glyphs — use an elegant Arabic typeface. */
+html[lang="ar"] body { font-family: 'Scheherazade New', serif; }
+html[lang="ar"] .prog-title,
+html[lang="ar"] .prog-time,
+html[lang="ar"] .prog-desc,
 html[lang="ar"] .bismillah-translation,
 html[lang="ar"] .rsvp-head,
 html[lang="ar"] .rsvp-role,
@@ -496,24 +567,75 @@ html[lang="ar"] .reception-block h3,
 html[lang="ar"] .map-link,
 html[lang="ar"] .hero-meta,
 html[lang="ar"] .footer-links {
-  font-family: 'Amiri', serif;
+  font-family: 'Scheherazade New', serif;
   /* Arabic is a connected script — Latin letter-spacing breaks the glyphs apart */
   letter-spacing: 0;
 }
-/* Calligraphic display face for the couple's names */
-html[lang="ar"] .script-name { font-family: 'Aref Ruqaa', 'Amiri', serif; }
-/* Amiri has no true italic — a synthetic slant distorts the Arabic script */
-html[lang="ar"] .invite-text { font-style: normal; }
+/* Navnene i hero i samme skrift som resten */
+html[lang="ar"] .script-name { font-family: 'Scheherazade New', serif; }
+/* Store bogstaver findes ikke i arabisk, og den negative margin
+   kompenserede for en spatiering vi har fjernet igen */
+html[lang="ar"] .prog-title,
+html[lang="ar"] .prog-desc { text-transform: none; }
+html[lang="ar"] .prog-title { margin-inline-end: 0; }
+/* Scheherazade New has no true italic — a synthetic slant distorts the script */
+html[lang="ar"] .invite-text,
+html[lang="ar"] .intro-text,
+html[lang="ar"] .venue-text p { font-style: normal; }
+/* Scheherazade New sætter tegnene lidt mindre end en latinsk skrift ved
+   samme grad, og de dybe nedstreger og diakritiske tegn har brug for luft */
+html[lang="ar"] .invite-text,
+html[lang="ar"] .intro-text {
+  font-size: 1.35rem;
+  line-height: 2.1;
+}
+html[lang="ar"] .rsvp-text,
+html[lang="ar"] .rsvp-contact { font-size: 1.2rem; }
+/* Rollerne står i samme grad som navnet ved siden af — den lille
+   etiket-grad hører til de latinske versaler, ikke til arabisk */
+html[lang="ar"] .rsvp-role { font-size: 1.2rem; }
+html[lang="ar"] .prog-time,
+html[lang="ar"] .prog-desc { font-size: 1.05rem; }
 /* Kalligrafien på billedet ER den arabiske tekst — skjul oversættelseslinjen,
    så "بسم الله الرحمن الرحيم" ikke står to gange. Slet denne regel hvis
    linjen også skal vises på arabisk. */
 html[lang="ar"] .bismillah-translation { display: none; }
+/* Parkering og indkørsel vises kun på den engelske side */
+html[lang="ar"] .reception-block { display: none; }
 /* The Arabic language button, in every mode */
-.lang-btn[data-lang="ar"] { font-family: 'Amiri', serif; letter-spacing: 0; }
+.lang-btn[data-lang="ar"] { font-family: 'Scheherazade New', serif; letter-spacing: 0; font-size: 0.95rem; }
 
 /* ══ Responsive ════════════════════════════════ */
 @media (max-width: 720px) {
-  .info-grid  { grid-template-columns: 1fr; gap: 3rem; }
+  /* Tidslinjen skifter fra to spalter til én skinne i venstre side —
+     to spalter bliver ulæseligt smalt på en telefon */
+  .timeline { margin-top: 3rem; }
+  .timeline::before {
+    left: auto;
+    inset-inline-start: 1.4rem;
+    transform: none;
+  }
+  .tl-item { grid-template-columns: 1fr; column-gap: 0; }
+  .tl-item.left  .tl-side,
+  .tl-item.right .tl-side {
+    grid-column: 1;
+    justify-content: flex-start;
+    padding-inline-start: 3.6rem;
+  }
+  /* Ikonet står altid først, teksten altid efter */
+  .tl-item.left .tl-text { order: 2; }
+  .tl-item.left .tl-icon { order: 1; }
+  .tl-item.left  .tl-text,
+  .tl-item.right .tl-text { text-align: start; align-items: flex-start; }
+  .tl-item.left::after,
+  .tl-item.right::after {
+    inset-inline-start: 1.4rem;
+    inset-inline-end: auto;
+    width: 1.7rem;
+  }
+  .tl-icon { width: 48px; }
+  .prog-desc { max-width: none; }
+
   .gallery-grid { grid-template-columns: 1fr; height: auto; }
   .gallery-item { height: 260px; }
   .venue-inner { grid-template-columns: 1fr; }
@@ -530,7 +652,7 @@ html[lang="ar"] .bismillah-translation { display: none; }
   .intro-section,
   .info-section,
   .venue-section { padding: 3.5rem 1.5rem; }
-  .info-heading { margin-bottom: 1.5rem; }
+  .prog-title { letter-spacing: 0.16em; margin-inline-end: -0.16em; }
 }
 
 /* ══ Scroll animations ══════════════════════════ */
