@@ -7,7 +7,7 @@
 :root {
   --sand:       #c8b99a;
   --sand-light: #e8dfd0;
-  --sand-pale:  #f2ece0;
+  --sand-pale:  #f4eade;  /* matcher baggrunden i assets/bismillah.png */
   --dark:       #2a2318;
   --dark-mid:   #3d3526;
   --olive:      #4a4535;
@@ -128,7 +128,7 @@ img { display: block; max-width: 100%; }
 }
 /* Nudge Khadija (last name) slightly lower for visual balance */
 .hero-names .script-name:last-child { transform: translateY(0.5rem); }
-/* Arabic/Urdu: Great Vibes has no Arabic glyphs — use an elegant, legible Arabic font.
+/* Arabic: Great Vibes has no Arabic glyphs — use an elegant, legible Arabic font.
    The "&" keeps Great Vibes (Latin) so it stays a pretty cursive ampersand. */
 body.rtl .script-name { font-family: 'Amiri', serif; }
 body.rtl .hero-names .script-name:last-child { transform: translateY(0); }
@@ -190,22 +190,85 @@ body.rtl .hero-names .script-name:last-child { transform: translateY(0); }
   padding: 5rem 2rem;
   text-align: center;
 }
-.invite-label {
-  font-family: 'Cinzel', serif;
-  font-size: 0.72rem;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--text-light);
-  margin-bottom: 1.4rem;
+.bismillah-banner {
+  /* Bredere end billedet, så oversættelsen får plads til at stå på én linje */
+  margin: 0 auto 2.5rem;
+  max-width: 560px;
+}
+.bismillah-img {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin: 0 auto;
+}
+/* Oversættelsen af kalligrafien — opretstående, så den står roligt
+   under billedet og ikke konkurrerer med invitationens kursiv. */
+.bismillah-translation {
+  margin-top: 1.3rem;
+  font-size: 1.02rem;
+  letter-spacing: 0.03em;
+  line-height: 1.7;
+  color: var(--text);
 }
 .invite-text {
   max-width: 640px;
   margin: 0 auto;
-  font-size: 0.95rem;
+  font-size: 1.12rem;
   line-height: 1.85;
   color: var(--text);
   font-style: italic;
 }
+
+/* ══ RSVP ══════════════════════════════════════ */
+.rsvp-block {
+  max-width: 620px;
+  margin: 3.5rem auto 0;
+  padding-top: 3rem;
+  border-top: 1px solid var(--sand);
+}
+.rsvp-head {
+  font-family: 'Cinzel', serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  color: var(--text);
+  margin-bottom: 1.2rem;
+}
+.rsvp-text {
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: var(--text);
+  margin-bottom: 2rem;
+}
+.rsvp-contact {
+  /* Flex frem for en enkelt tekstlinje, så den brydes pænt på mobil
+     i stedet for at skubbe telefonnummeret ud over kanten */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.15rem 0.55rem;
+  font-size: 1.02rem;
+  line-height: 1.6;
+}
+.rsvp-contact + .rsvp-contact { margin-top: 0.9rem; }
+.rsvp-role {
+  font-family: 'Cinzel', serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+.rsvp-sep { color: var(--sand); }
+.rsvp-phone {
+  color: var(--text);
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--sand);
+  transition: border-color 0.25s ease;
+}
+.rsvp-phone:hover { border-bottom-color: var(--text); }
 
 /* ══ INTRO TEXT ════════════════════════════════ */
 .intro-section {
@@ -214,9 +277,9 @@ body.rtl .hero-names .script-name:last-child { transform: translateY(0); }
   text-align: center;
 }
 .intro-text {
-  max-width: 640px;
+  max-width: 680px;
   margin: 0 auto;
-  font-size: 0.95rem;
+  font-size: 1.12rem;
   line-height: 1.85;
   color: var(--text);
   font-style: italic;
@@ -425,7 +488,9 @@ body.rtl .info-grid { direction: rtl; }
 /* Cormorant/Cinzel have no Arabic glyphs — use elegant Arabic typefaces. */
 html[lang="ar"] body { font-family: 'Amiri', serif; }
 html[lang="ar"] .info-heading,
-html[lang="ar"] .invite-label,
+html[lang="ar"] .bismillah-translation,
+html[lang="ar"] .rsvp-head,
+html[lang="ar"] .rsvp-role,
 html[lang="ar"] .venue-text h2,
 html[lang="ar"] .reception-block h3,
 html[lang="ar"] .map-link,
@@ -437,6 +502,12 @@ html[lang="ar"] .footer-links {
 }
 /* Calligraphic display face for the couple's names */
 html[lang="ar"] .script-name { font-family: 'Aref Ruqaa', 'Amiri', serif; }
+/* Amiri has no true italic — a synthetic slant distorts the Arabic script */
+html[lang="ar"] .invite-text { font-style: normal; }
+/* Kalligrafien på billedet ER den arabiske tekst — skjul oversættelseslinjen,
+   så "بسم الله الرحمن الرحيم" ikke står to gange. Slet denne regel hvis
+   linjen også skal vises på arabisk. */
+html[lang="ar"] .bismillah-translation { display: none; }
 /* The Arabic language button, in every mode */
 .lang-btn[data-lang="ar"] { font-family: 'Amiri', serif; letter-spacing: 0; }
 
