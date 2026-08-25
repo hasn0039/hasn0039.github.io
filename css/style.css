@@ -230,6 +230,19 @@ body.rtl .hero-names .script-name:last-child { transform: translateY(0); }
   white-space: pre-line;
 }
 
+/* Dato, klokkeslæt og sted — sidens display-skrift løfter dem ud af
+   den kursive invitationstekst uden at bruge store bogstaver */
+.invite-details {
+  margin-top: 2.2rem;
+  font-family: 'Cinzel', serif;
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+  line-height: 2.1;
+  color: var(--dark);
+  white-space: pre-line;
+  margin-inline-end: -0.12em;
+}
+
 /* ══ RSVP ══════════════════════════════════════ */
 .rsvp-block {
   max-width: 620px;
@@ -249,7 +262,18 @@ body.rtl .hero-names .script-name:last-child { transform: translateY(0); }
   font-size: 1.02rem;
   line-height: 1.75;
   color: var(--text);
-  margin-bottom: 2rem;
+  margin-bottom: 0.7rem;
+}
+/* Datoen er den eneste oplysning gæsten skal huske fra blokken —
+   Cinzel og en større grad løfter den ud af den løbende tekst */
+.rsvp-date {
+  font-family: 'Cinzel', serif;
+  font-size: 0.98rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--dark);
+  margin-bottom: 2.2rem;
+  margin-inline-end: -0.08em;
 }
 .rsvp-contact {
   /* Flex frem for en enkelt tekstlinje, så den brydes pænt på mobil
@@ -561,8 +585,10 @@ html[lang="ar"] .prog-title,
 html[lang="ar"] .prog-time,
 html[lang="ar"] .prog-desc,
 html[lang="ar"] .bismillah-translation,
+html[lang="ar"] .invite-details,
 html[lang="ar"] .rsvp-head,
 html[lang="ar"] .rsvp-role,
+html[lang="ar"] .rsvp-date,
 html[lang="ar"] .venue-text h2,
 html[lang="ar"] .reception-block h3,
 html[lang="ar"] .map-link,
@@ -595,6 +621,8 @@ html[lang="ar"] .rsvp-contact { font-size: 1.2rem; }
 /* Rollerne står i samme grad som navnet ved siden af — den lille
    etiket-grad hører til de latinske versaler, ikke til arabisk */
 html[lang="ar"] .rsvp-role { font-size: 1.2rem; }
+html[lang="ar"] .rsvp-date { font-size: 1.2rem; margin-inline-end: 0; }
+html[lang="ar"] .invite-details { font-size: 1.2rem; margin-inline-end: 0; }
 html[lang="ar"] .prog-time,
 html[lang="ar"] .prog-desc { font-size: 1.05rem; }
 /* Kalligrafien på billedet ER den arabiske tekst — skjul oversættelseslinjen,
