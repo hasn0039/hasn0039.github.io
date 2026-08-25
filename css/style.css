@@ -641,7 +641,7 @@ html[lang="ar"] .reception-block { display: none; }
   .gallery-item { height: 260px; }
   .venue-inner { grid-template-columns: 1fr; }
   .venue-map { height: 260px; }
-  .full-photo { height: 70vh; }
+  .full-photo { height: clamp(160px, 26vh, 240px); }
 }
 
 @media (max-width: 600px) {
