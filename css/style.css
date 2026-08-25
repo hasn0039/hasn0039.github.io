@@ -131,11 +131,11 @@ img { display: block; max-width: 100%; }
 /* Arabic: Great Vibes has no Arabic glyphs — use an elegant, legible Arabic font.
    The "&" keeps Great Vibes (Latin) so it stays a pretty cursive ampersand. */
 body.rtl .script-name {
-  font-family: 'Scheherazade New', serif;
-  /* Scheherazade New står lavere og tættere end en latinsk skriveskrift —
-     lidt mindre grad og luft over linjen holder navnene i balance */
-  font-size: clamp(3rem, 8.5vw, 6rem);
-  line-height: 1.5;
+  /* Katibeh — naskh-opbygning med thuluth-svaj, det nærmeste Google Fonts
+     kommer klassisk kalligrafi. Resten af siden er Scheherazade New. */
+  font-family: 'Katibeh', serif;
+  font-size: clamp(2.8rem, 8vw, 5.6rem);
+  line-height: 1.55;
 }
 body.rtl .hero-names { gap: 0; }
 body.rtl .hero-names .script-name:last-child { transform: translateY(0); }
@@ -230,6 +230,22 @@ body.rtl .hero-names .script-name:last-child { transform: translateY(0); }
   white-space: pre-line;
 }
 
+/* Brudeparrets navne på egen linje, større og kraftigere end sætningen
+   omkring dem, så de er det øje faldet lander på */
+.invite-names {
+  margin-top: 1.2rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  color: var(--dark);
+}
+.invite-closing { margin-top: 1.1rem; }
+/* Sprog uden navnelinje eller afsluttende linje efterlader feltet tomt —
+   uden det her ville deres margin stadig skubbe layoutet fra hinanden */
+.invite-names:empty,
+.invite-closing:empty { display: none; }
+
 /* Dato, klokkeslæt og sted — sidens display-skrift løfter dem ud af
    den kursive invitationstekst uden at bruge store bogstaver */
 .invite-details {
@@ -258,6 +274,7 @@ body.rtl .hero-names .script-name:last-child { transform: translateY(0); }
   color: var(--text);
   margin-bottom: 1.2rem;
 }
+.rsvp-head:empty { display: none; }
 .rsvp-text {
   font-size: 1.02rem;
   line-height: 1.75;
@@ -317,6 +334,8 @@ body.rtl .hero-names .script-name:last-child { transform: translateY(0); }
   line-height: 1.85;
   color: var(--text);
   font-style: italic;
+  /* Den arabiske tekst er sat op i to linjer — bevar linjeskiftet */
+  white-space: pre-line;
 }
 
 /* ══ FLOWER BAND ═══════════════════════════════ */
@@ -585,6 +604,7 @@ html[lang="ar"] .prog-title,
 html[lang="ar"] .prog-time,
 html[lang="ar"] .prog-desc,
 html[lang="ar"] .bismillah-translation,
+html[lang="ar"] .invite-names,
 html[lang="ar"] .invite-details,
 html[lang="ar"] .rsvp-head,
 html[lang="ar"] .rsvp-role,
@@ -598,8 +618,9 @@ html[lang="ar"] .footer-links {
   /* Arabic is a connected script — Latin letter-spacing breaks the glyphs apart */
   letter-spacing: 0;
 }
-/* Navnene i hero i samme skrift som resten */
-html[lang="ar"] .script-name { font-family: 'Scheherazade New', serif; }
+/* Navnene i hero sættes i Aref Ruqaa — se .script-name-reglen i hero-afsnittet.
+   Den regel har samme specificitet som denne blok, så en font-family her
+   ville vinde på rækkefølge og overskrive kalligrafien. */
 /* Store bogstaver findes ikke i arabisk, og den negative margin
    kompenserede for en spatiering vi har fjernet igen */
 html[lang="ar"] .prog-title,
@@ -621,16 +642,20 @@ html[lang="ar"] .rsvp-contact { font-size: 1.2rem; }
 /* Rollerne står i samme grad som navnet ved siden af — den lille
    etiket-grad hører til de latinske versaler, ikke til arabisk */
 html[lang="ar"] .rsvp-role { font-size: 1.2rem; }
-html[lang="ar"] .rsvp-date { font-size: 1.2rem; margin-inline-end: 0; }
+/* Datoen er sidste linje på arabisk — luften under skulle bære
+   kontaktlinjerne, som ikke vises her */
+html[lang="ar"] .rsvp-date { font-size: 1.2rem; margin-inline-end: 0; margin-bottom: 0; }
 html[lang="ar"] .invite-details { font-size: 1.2rem; margin-inline-end: 0; }
+html[lang="ar"] .invite-names { font-size: 1.85rem; }
 html[lang="ar"] .prog-time,
 html[lang="ar"] .prog-desc { font-size: 1.05rem; }
 /* Kalligrafien på billedet ER den arabiske tekst — skjul oversættelseslinjen,
    så "بسم الله الرحمن الرحيم" ikke står to gange. Slet denne regel hvis
    linjen også skal vises på arabisk. */
 html[lang="ar"] .bismillah-translation { display: none; }
-/* Parkering og indkørsel vises kun på den engelske side */
-html[lang="ar"] .reception-block { display: none; }
+/* Parkering og kontaktlinjerne vises kun på den engelske side */
+html[lang="ar"] .reception-block,
+html[lang="ar"] .rsvp-contacts { display: none; }
 /* The Arabic language button, in every mode */
 .lang-btn[data-lang="ar"] { font-family: 'Scheherazade New', serif; letter-spacing: 0; font-size: 0.95rem; }
 
