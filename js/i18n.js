@@ -13,7 +13,7 @@ const translations = {
     /* Tom overskrift — den arabiske side har kun sætningen, skjules af :empty */
     rsvpHead:      "",
     rsvpText:      "بكل لطف نرجو التأكيد بالحضور أو عدم الحضور قبل",
-    rsvpDate:      "١٠ سبتمبر ٢٠٢٦",
+    rsvpDate:      "٢٠ سبتمبر ٢٠٢٦",
     rsvpGroomRole: "عائلة العريس",
     rsvpGroomName: "نازية شاهين",
     rsvpBrideRole: "عائلة العروس",
